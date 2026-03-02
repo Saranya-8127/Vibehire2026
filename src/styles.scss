@@ -1,0 +1,56 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+:root {
+  /* Default (Corporate) */
+  --primary-color: #0056b3;
+
+  --secondary-color: #6c757d;
+  --background-color: #f8f9fa;
+  --surface-color: #ffffff;
+  --text-color: #212529;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --border-radius: 4px;
+  --header-height: 64px;
+}
+
+[data-theme="corporate"] {
+  --primary-color: #0056b3;
+  --background-color: #f8f9fa;
+  --font-family: 'Segoe UI', sans-serif;
+  --border-radius: 4px;
+}
+
+[data-theme="aerospace"] {
+  --primary-color: #0b3d91;
+  /* NASA Blue */
+  --secondary-color: #aeb0b5;
+  --background-color: #0b0c10;
+  --surface-color: #1f2833;
+  --text-color: #66fcf1;
+  --font-family: 'Courier New', Courier, monospace;
+  --border-radius: 0px;
+}
+
+[data-theme="american-greetings"] {
+  --primary-color: #ff6b6b;
+  --secondary-color: #4ecdc4;
+  --background-color: #fff9f9;
+  /* Soft pink-white instead of yellow */
+  --surface-color: #ffffff;
+  --text-color: #2f2f2f;
+  --font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+  --border-radius: 20px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+* {
+  box-sizing: border-box;
+}

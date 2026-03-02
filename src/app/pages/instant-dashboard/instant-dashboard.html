@@ -1,0 +1,80 @@
+<div class="dashboard-wrapper">
+
+  <!-- Sidebar -->
+  <div class="sidebar" [class.collapsed]="sidebarCollapsed">
+    <h3>Job Menu</h3>
+
+    <ul>
+      <li (click)="setPanel('latest')" [class.active]="activePanel==='latest'">
+        Latest Jobs
+        <span class="badge">{{ jobData.latest.stats.total }}</span>
+      </li>
+
+      <li (click)="setPanel('unfinished')" [class.active]="activePanel==='unfinished'">
+        Unfinished Jobs
+        <span class="badge">{{ jobData.unfinished.stats.total }}</span>
+      </li>
+
+      <li (click)="setPanel('matched')" [class.active]="activePanel==='matched'">
+        Skill Matched
+        <span class="badge">{{ jobData.matched.stats.total }}</span>
+      </li>
+
+      <li (click)="setPanel('hrstatus')" [class.active]="activePanel==='hrstatus'">
+        HR Status
+        <span class="badge">{{ jobData.hrstatus.stats.total }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <h1>Job Dashboard Overview</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+      <div class="stat-card" *ngFor="let stat of currentData.stats | keyvalue">
+        <h2>{{ stat.value }}</h2>
+        <p>{{ stat.key}}</p>
+      </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="table-card">
+
+      <h3>{{ activePanel | titlecase }} Details</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th *ngIf="activePanel==='latest'">Salary</th>
+            <th *ngIf="activePanel==='matched'">Match</th>
+            <th *ngIf="activePanel==='unfinished'">Action</th>
+            <th *ngIf="activePanel==='hrstatus'">Next Step</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let job of currentData.jobs">
+            <td>{{ job.title }}</td>
+            <td>{{ job.company }}</td>
+            <td>{{ job.location }}</td>
+            <td>{{ job.status }}</td>
+
+            <td *ngIf="activePanel==='latest'">{{ job.salary }}</td>
+            <td *ngIf="activePanel==='matched'">{{ job.matchScore }}</td>
+            <td *ngIf="activePanel==='unfinished'">{{ job.action }}</td>
+            <td *ngIf="activePanel==='hrstatus'">{{ job.nextStep }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+</div>
